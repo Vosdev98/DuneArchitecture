@@ -1,6 +1,9 @@
 {
   "name": "dune-architecture",
-  "owner": { "name": "Vosdev98" },
+  "owner": {
+    "name": "Vosdev98"
+  },
+  "description": "The dune-architecture plugin for Claude Code.",
   "plugins": [
     {
       "name": "dune-architecture",

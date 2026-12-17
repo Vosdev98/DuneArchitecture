@@ -16,5 +16,6 @@ let package = Package(
     targets: [
         .target(name: "Core"),
         .executableTarget(name: "App", dependencies: ["Core"] + featureNames.map { .byName(name: $0) }),
+        .testTarget(name: "AppTests", dependencies: ["App"]),
     ] + features
 )
