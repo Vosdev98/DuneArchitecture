@@ -1,0 +1,11 @@
+{
+  "name": "dune-architecture",
+  "owner": { "name": "Vosdev98" },
+  "plugins": [
+    {
+      "name": "dune-architecture",
+      "description": "Agent-friendly project architecture, on request.",
+      "source": "./"
+    }
+  ]
+}

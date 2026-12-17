@@ -1,0 +1,7 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { expect, test } from 'vitest';
+import __pascal__Page from './entrypoint';
+
+test('__title__ renders', () => {
+  expect(renderToStaticMarkup(<__pascal__Page />)).toContain('__title__');
+});

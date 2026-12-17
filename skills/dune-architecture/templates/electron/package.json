@@ -1,0 +1,16 @@
+{
+  "name": "{{PROJECT}}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "out/main/index.js",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/dune.mjs check"
+  }
+}

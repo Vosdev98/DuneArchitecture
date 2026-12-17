@@ -1,0 +1,11 @@
+#include "core/registry.h"
+
+@feature_declarations@
+namespace core {
+
+std::vector<Feature> all_features() {
+    return {
+@feature_entries@    };
+}
+
+}

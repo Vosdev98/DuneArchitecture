@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import feature from './entrypoint.ts';
+
+test('__title__ runs', async () => {
+  assert.equal(await feature.run([]), 0);
+});

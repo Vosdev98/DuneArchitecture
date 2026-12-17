@@ -1,0 +1,5 @@
+excluded: [.build, scripts]
+opt_in_rules: [force_unwrapping, implicitly_unwrapped_optional, unhandled_throwing_task]
+force_unwrapping: error
+force_try: error
+force_cast: error

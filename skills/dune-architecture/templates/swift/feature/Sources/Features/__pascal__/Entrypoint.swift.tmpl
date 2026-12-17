@@ -1,0 +1,12 @@
+import Core
+
+public let entrypoint: any Feature = __pascal__Feature()
+
+struct __pascal__Feature: Feature {
+    let name = "__kebab__"
+    let summary = "__title__"
+
+    func run(_ arguments: [String]) async throws {
+        print("__title__", arguments.joined(separator: " "))
+    }
+}

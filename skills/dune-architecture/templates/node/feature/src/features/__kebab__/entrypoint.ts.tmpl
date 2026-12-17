@@ -1,0 +1,12 @@
+import type { Feature } from '../../core/feature.ts';
+
+const feature: Feature = {
+  name: '__kebab__',
+  summary: '__title__',
+  run(args) {
+    console.log('__title__', ...args);
+    return 0;
+  },
+};
+
+export default feature;

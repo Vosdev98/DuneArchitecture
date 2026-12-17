@@ -1,0 +1,5 @@
+- `src/core/Shell.tsx` renders whatever `src/core/registry.ts` finds.
+- `src/core/client/` owns saved state and server calls, exposed as named hooks and commands.
+- `src/core/host/` owns browser and device APIs. `useEffect` is allowed only inside `src/core/`.
+- `src/features/<name>/entrypoint.tsx` default-exports the feature. Its components, types and tests sit beside it.
+- `src/core/**/internal/` is private to `core/`.

@@ -1,0 +1,9 @@
+from core.feature import Feature
+
+
+def run(args: list[str]) -> int:
+    print("__title__", *args)
+    return 0
+
+
+feature = Feature(name="__kebab__", summary="__title__", run=run)

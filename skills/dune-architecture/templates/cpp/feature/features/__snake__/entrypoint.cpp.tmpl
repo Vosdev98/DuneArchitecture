@@ -1,0 +1,16 @@
+#include "core/feature.h"
+
+#include <iostream>
+
+namespace __snake__ {
+
+core::Feature entrypoint() {
+    return {"__kebab__", "__title__", [](const std::vector<std::string>& args) {
+                std::cout << "__title__";
+                for (const auto& arg : args) std::cout << ' ' << arg;
+                std::cout << '\n';
+                return 0;
+            }};
+}
+
+}

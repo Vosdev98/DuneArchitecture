@@ -1,0 +1,26 @@
+{
+  "maxLines": 400,
+  "fixes": {
+    "core-imports-feature": "core/ must work with every feature deleted. Put the shared contract in core/ and let the feature implement it; core/ finds features by their entrypoint file, never by name.",
+    "feature-isolation": "Features never import each other. Move the shared piece into core/, or have both features read the same state through core/client.",
+    "entrypoint-only": "Code outside a feature may import only that feature's entrypoint file. Export what you need from the entrypoint.",
+    "core-internal": "Files under an internal/ folder or starting with _ are private to core/. Use the public module beside it, or add a small public function to core/ that does what you need.",
+    "process-boundary": "Main, preload and renderer never import each other, not even types. Put shared types in shared/ and cross the boundary through the preload bridge.",
+    "effect": "useEffect is banned outside core/. Derive the value during render, do the work in the event handler, read external state with useSyncExternalStore, or add a named hook to core/ if this is a new kind of subscription.",
+    "timer": "A timer here hides an ordering problem. Find the event, promise or state change you are really waiting for and react to that. If the product truly needs a schedule, add a named scheduler to core/host.",
+    "state-writer": "Durable state has one owner: core/client. Add a named read or write function there and call it from here.",
+    "global-state": "Module-level mutable state has no owner. Pass it in, keep it in the component or object that uses it, or move it into core/client.",
+    "any-type": "Write the real type. For outside data, parse it at the edge in core/ and return a typed value.",
+    "swallowed-error": "Catch the specific error you can handle, or let it propagate. Do not hide failures.",
+    "unsafe-unwrap": "Use guard let, if let, or a thrown error. A crash is not error handling.",
+    "raw-memory": "Use a value, std::unique_ptr, std::make_unique or a container so ownership is explicit.",
+    "os-header": "OS and platform headers belong in core/host. Expose a small typed function there and call it from here.",
+    "comment": "Delete the comment. If it explains what the code does, rename or extract until the code says it. If it justifies a workaround, fix the cause. If it states a rule, add it to scripts/dune-rules.json so it is enforced.",
+    "suppression": "Features may not switch checks off. Fix the cause, or move the exception into core/ behind a named function.",
+    "file-too-big": "Split this file by responsibility into smaller files in the same folder.",
+    "feature-shape": "Every feature is a folder under features/ with a reserved entrypoint file. Create features with the new-feature command, not by hand.",
+    "registry-stale": "The generated feature registry is out of date. Run the sync command; never edit the generated file.",
+    "syntax": "The file does not parse. Fix the syntax first; the other rules cannot run until it does."
+  },
+  "custom": []
+}

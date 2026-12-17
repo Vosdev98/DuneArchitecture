@@ -1,0 +1,4 @@
+- `main.cpp` starts the app. CMake generates the registry from `features/*/entrypoint.cpp`.
+- `core/include/core/` is the public API. It is all a feature can include.
+- `core/client/` owns saved data. `core/host/` owns OS and device code. Their headers are private.
+- `features/<name>/` is its own static library. Tests end in `_test.cpp` and sit beside the code.

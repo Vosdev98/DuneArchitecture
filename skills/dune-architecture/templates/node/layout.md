@@ -1,0 +1,5 @@
+- `src/main.ts` starts the app and knows no feature by name.
+- `src/core/feature.ts` is the contract. `src/core/registry.ts` finds features.
+- `src/core/client/` owns saved data. `src/core/host/` owns the OS, devices and outside programs.
+- `src/features/<name>/entrypoint.ts` default-exports the feature. Its logic and tests sit beside it.
+- `src/core/**/internal/` is private to `core/`.

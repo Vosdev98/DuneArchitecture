@@ -1,0 +1,8 @@
+import unittest
+
+from features.__snake__.entrypoint import feature
+
+
+class __pascal__Test(unittest.TestCase):
+    def test_runs(self) -> None:
+        self.assertEqual(feature.run([]), 0)

@@ -1,0 +1,5 @@
+- `electron-main/` runs in Node. `client/` owns saved files, `host/` owns OS features.
+- `electron-renderer/` runs in the browser. `client/` owns UI state and the bridge, `primitives/` holds shared UI.
+- `electron-preload/` implements the bridge. `shared/` holds the types both sides use.
+- Main, preload and renderer never import each other, not even types.
+- `electron-renderer/features/<name>/entrypoint.tsx` default-exports a feature. `useEffect` is banned there.

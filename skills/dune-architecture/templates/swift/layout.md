@@ -1,0 +1,5 @@
+- `Sources/App/` starts the app. `FeatureRegistry.generated.swift` is written by `sh scripts/dune.sh sync`; never edit it.
+- `Sources/Core/Feature.swift` is the contract.
+- `Sources/Core/Client/` owns saved data. `Sources/Core/Host/` owns OS and device APIs.
+- `Sources/Features/<Name>/` is its own module with a public `entrypoint`. Tests are in `Tests/<Name>Tests/`.
+- Never name a type the same as its feature module. Swift then cannot find `<Name>.entrypoint`.

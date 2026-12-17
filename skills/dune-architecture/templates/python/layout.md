@@ -1,0 +1,5 @@
+- `main.py` starts the app and knows no feature by name.
+- `core/feature.py` is the contract. `core/registry.py` finds features.
+- `core/client/` owns saved data. `core/host/` owns the OS, devices and outside programs.
+- `features/<name>/entrypoint.py` exports `feature`. Its logic and tests sit beside it.
+- `core/**/internal/` and `_names` are private to `core/`.
