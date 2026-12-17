@@ -15,3 +15,4 @@ python tests/test_checkers.py
 ```
 
 Set `DUNE_NODE` to a Node executable and `DUNE_PARSER` to an installed `typescript@6` folder to include the JavaScript tests.
+Set `DUNE_PYTHON` to run the Python checker under another interpreter, such as the oldest supported one, 3.9.

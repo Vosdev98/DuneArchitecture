@@ -496,6 +496,11 @@ def read_or_empty(path: Path) -> str:
     return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
+def write_lf(path: Path, text: str) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as file:
+        file.write(text)
+
+
 def swift_generated() -> dict[Path, str]:
     """What the registry and the feature list in Package.swift should say right now."""
     if not SWIFT_MANIFEST.is_file():
@@ -514,7 +519,7 @@ def swift_generated() -> dict[Path, str]:
 def sync() -> None:
     for path, text in swift_generated().items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8", newline="\n")
+        write_lf(path, text)
 
 
 def project_files() -> Iterator[Path]:
@@ -604,7 +609,7 @@ def new_feature(raw: str) -> int:
         return 1
     for target, source in planned.items():
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(fill(source.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        write_lf(target, fill(source.read_text(encoding="utf-8")))
         print(f"created {target.relative_to(ROOT).as_posix()}")
     sync()
     return 0

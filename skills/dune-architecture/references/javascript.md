@@ -7,6 +7,9 @@ parsing API it uses, so the parser is TypeScript 6 installed under its own name,
 npm install -D dune-parser@npm:typescript@6
 ```
 
+Both packages ship a `tsc` command and npm links only one of them, so `tsc` and `npx tsc` may run TypeScript 6. Type
+check with `node node_modules/typescript/bin/tsc`, as the commands in CLAUDE.md do.
+
 ## node
 
 No generator. Install the templates, then run `npm install`. Node runs the TypeScript directly, so there is no build step.
@@ -14,17 +17,21 @@ No generator. Install the templates, then run `npm install`. Node runs the TypeS
 ## react (Vite)
 
 1. `npm create vite@latest . -- --template react-ts`
-2. Run the installer. Take our `src/main.tsx` and delete the generator's `src/App.tsx`, `src/App.css` and sample assets.
+2. Run the installer. Take our `src/main.tsx` and delete the generator's `src/App.tsx`, `src/App.css`, `src/assets/`
+   and `public/icons.svg`. In the `build` script, change `tsc -b` to `node node_modules/typescript/bin/tsc -b`.
 3. `npm install`, then `npm install -D vitest dune-parser@npm:typescript@6`
 
 ## next
 
-1. `npx create-next-app@latest . --ts --app --src-dir --import-alias "@/*"`
-2. Run the installer, then `npm install -D vitest @vitejs/plugin-react dune-parser@npm:typescript@6`
-3. Add a `vitest.config.ts` with the React plugin and an `@` alias to `src`.
+1. `npx create-next-app@latest . --ts --app --src-dir --import-alias "@/*" --empty --disable-git --yes`
+2. Run the installer and take our `src/app/layout.tsx`. Keep the generator's `AGENTS.md`: `next dev` rewrites it, and
+   CLAUDE.md imports it, because Claude Code reads `AGENTS.md` on its own only where there is no CLAUDE.md.
+3. `npm install -D vitest @vitejs/plugin-react @types/node@22 dune-parser@npm:typescript@6`. The generator's
+   `@types/node@20` is too old for vitest.
 
 Routes stay in `src/app/` because Next.js finds them there, which already means no central list. Each `page.tsx` is one
-line. Mark only the components that need it with `'use client'`, never the entrypoint.
+line. `src/core/Shell.tsx` links to every folder in `src/features/`. Mark only the components that need it with
+`'use client'`, never the entrypoint.
 
 ## electron
 

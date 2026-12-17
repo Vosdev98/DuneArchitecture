@@ -4,6 +4,7 @@
 
 The JavaScript half needs Node plus a TypeScript 6 parser. Point DUNE_NODE at a node executable
 and DUNE_PARSER at a typescript@6 package folder, or it is skipped with a message.
+Point DUNE_PYTHON at another interpreter, such as Python 3.9, to run dune.py under it.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent.parent / "skills" / "dune-architecture" / "templates" / "tools"
 NODE = os.environ.get("DUNE_NODE") or shutil.which("node")
 PARSER = os.environ.get("DUNE_PARSER")
+PYTHON = os.environ.get("DUNE_PYTHON") or sys.executable
 
 
 class CheckerCase(unittest.TestCase):
@@ -33,7 +35,7 @@ class CheckerCase(unittest.TestCase):
             shutil.copy(TOOLS / name, self.root / "scripts" / name)
 
     def command(self) -> list[str]:
-        return [sys.executable, str(self.root / "scripts" / self.tool)]
+        return [PYTHON, str(self.root / "scripts" / self.tool)]
 
     def run_tool(self, *args: str, event: dict[str, object] | None = None) -> subprocess.CompletedProcess[str]:
         env = {**os.environ, "ELECTRON_RUN_AS_NODE": "1"}

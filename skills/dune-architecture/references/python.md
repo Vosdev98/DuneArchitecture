@@ -3,7 +3,9 @@
 Needs Python 3.12 for the app. The checker uses only the standard library and prefers the project's own `.venv`.
 
 1. Run the installer. There is no generator.
-2. Create a virtual environment and install `ruff` in it, if the user is happy to install things.
+2. If the user is happy to install things, create `.venv` with Python 3.12 or newer and install `ruff` in it. The
+   commands in CLAUDE.md say `python`. Unless the environment is active, run them with `.venv/bin/python`, or
+   `.venv\Scripts\python.exe` on Windows.
 
 The check covers imports, types, state, comments and timers. Ruff covers general lint. `import-linter` is not needed.
 
