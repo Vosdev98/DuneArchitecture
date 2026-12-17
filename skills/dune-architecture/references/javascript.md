@@ -30,8 +30,9 @@ No generator. Install the templates, then run `npm install`. Node runs the TypeS
    `@types/node@20` is too old for vitest.
 
 Routes stay in `src/app/` because Next.js finds them there, which already means no central list. Each `page.tsx` is one
-line. `src/core/Shell.tsx` links to every folder in `src/features/`. Mark only the components that need it with
-`'use client'`, never the entrypoint.
+line. `src/core/Shell.tsx` links to every folder in `src/features/`, found with `import.meta.glob` at build time, which
+needs Turbopack, the default bundler since Next.js 16. Mark only the components that need it with `'use client'`, never
+the entrypoint.
 
 ## electron
 

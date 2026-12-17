@@ -23,6 +23,16 @@ NODE = os.environ.get("DUNE_NODE") or shutil.which("node")
 PARSER = os.environ.get("DUNE_PARSER")
 PYTHON = os.environ.get("DUNE_PYTHON") or sys.executable
 
+PATHLIB_39 = """
+import pathlib, runpy, sys
+def write_text(self, data, encoding=None, errors=None):
+    with self.open("w", encoding=encoding, errors=errors) as file:
+        return file.write(data)
+pathlib.Path.write_text = write_text
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
 
 class CheckerCase(unittest.TestCase):
     tool = "dune.py"
@@ -194,6 +204,15 @@ class SwiftRules(CheckerCase):
         body = "/// Public contract.\nlet d = UserDefaults.standard\n"
         self.assertEqual(self.rules({"Sources/Core/Client/Store.swift": body}), set())
         self.assertEqual(self.rules({"Sources/Core/Host/Store.swift": body}), {"state-writer"})
+
+    def test_new_and_sync_with_python_3_9_pathlib(self) -> None:
+        template = ".claude/skills/new-feature/template/Sources/Features/__pascal__/Entrypoint.swift.tmpl"
+        self.write({"Package.swift": "let featureNames: [String] = []\n", template: "let a = 1\n"})
+        script = str(self.root / "scripts" / "dune.py")
+        made = subprocess.run([PYTHON, "-c", PATHLIB_39, script, "new", "billing"], capture_output=True, text=True)
+        self.assertEqual(made.returncode, 0, made.stderr)
+        self.assertIn('["Billing"]', (self.root / "Package.swift").read_text(encoding="utf-8"))
+        self.assertEqual(self.rules({}), set())
 
     def test_registry(self) -> None:
         self.write({"Package.swift": "", "Sources/Features/Auth/Entrypoint.swift": "let a = 1\n"})

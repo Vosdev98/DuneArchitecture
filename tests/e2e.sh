@@ -252,6 +252,10 @@ stack_next() {
   browser click http://localhost:3199/ "$work/shots/next.png" link
   stop_all
   ok "build, two features" npm run build
+  start npm start -- --port 3198
+  ok "production server starts" wait_for http://localhost:3198/
+  browser click http://localhost:3198/ "$work/shots/next-production.png" link
+  stop_all
   remove_sample src/features/notes src/app/notes
   ok "build after deleting a feature" npm run build
 }

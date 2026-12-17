@@ -12,7 +12,10 @@ the talk.
 
 ```sh
 python tests/test_checkers.py
+sh tests/e2e.sh
 ```
 
 Set `DUNE_NODE` to a Node executable and `DUNE_PARSER` to an installed `typescript@6` folder to include the JavaScript tests.
 Set `DUNE_PYTHON` to run the Python checker under another interpreter, such as the oldest supported one, 3.9.
+`tests/e2e.sh` builds a throwaway project in every stack whose tools are installed, following the skill's own steps,
+and says which stacks it skipped. Pass stack names to run only those.

@@ -1,6 +1,6 @@
 {
   "name": "dune-architecture",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Start a project with an agent-friendly architecture: isolated features, enforced import boundaries, and checks that run after every edit. Runs only when you ask for it.",
   "author": {
     "name": "Vosdev98"

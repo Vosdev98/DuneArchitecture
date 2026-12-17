@@ -1,21 +1,13 @@
-import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+const entrypoints = import.meta.glob('../features/*/entrypoint.tsx');
 
 export interface FeatureLink {
   readonly href: string;
   readonly title: string;
 }
 
-const FEATURES = join(process.cwd(), 'src', 'features');
-
-/** Found by entrypoint file. There is no list to maintain. */
-export function featureLinks(): FeatureLink[] {
-  return readdirSync(FEATURES, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(FEATURES, entry.name, 'entrypoint.tsx')))
-    .map((entry) => ({ href: `/${entry.name}`, title: titleOf(entry.name) }));
-}
-
-function titleOf(folder: string): string {
+/** Found by entrypoint file at build time. There is no list to maintain. */
+export const featureLinks: readonly FeatureLink[] = Object.keys(entrypoints).map((key) => {
+  const folder = key.replace(/^\.\.\/features\/|\/entrypoint\.tsx$/g, '');
   const words = folder.replaceAll('-', ' ');
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
+  return { href: `/${folder}`, title: words.charAt(0).toUpperCase() + words.slice(1) };
+});
