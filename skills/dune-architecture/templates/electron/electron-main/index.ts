@@ -22,5 +22,4 @@ app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) openWindow();
 });
 
-await app.whenReady();
-openWindow();
+void app.whenReady().then(openWindow);
